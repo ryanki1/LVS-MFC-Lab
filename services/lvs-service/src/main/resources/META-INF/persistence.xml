@@ -11,6 +11,7 @@
             <!-- Hibernate erstellt kein Schema – das übernimmt Flyway -->
             <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+            <property name="hibernate.session.events.log.LOG_QUERIES_SLOWER_THAN_MS" value="100"/>
         </properties>
     </persistence-unit>
 

@@ -31,7 +31,7 @@ RUN chown -R jboss:root /opt/jboss/wildfly/standalone /opt/jboss/wildfly/modules
 
 USER jboss
 
-ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx384m -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/jboss/wildfly/standalone/log/heap.hprof"
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx384m -XX:+UseG1GC -XX:MaxGCPauseMillis=10 -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/opt/jboss/wildfly/standalone/log/heap.hprof"
 
 EXPOSE 8080 9990
 CMD ["/opt/jboss/wildfly/entrypoint.sh"]

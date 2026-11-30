@@ -62,14 +62,26 @@ class GoodsReceiptResource {
         )
         em.persist(loadCarrier)
 
-        val allLocations = em.createQuery(
-            "SELECT l FROM StorageLocation l WHERE l.type = :type AND l.status = 'FREE'",
+        // Aisle-Auswahl (vollster Aisle) und Location-Sortierung direkt in DB –
+        // verhindert, dass alle FREE-Locations in den Heap geladen werden.
+        val targetLocation = em.createQuery(
+            """SELECT l FROM StorageLocation l
+               WHERE l.type = :type AND l.status = 'FREE'
+                 AND l.aisle = (
+                     SELECT l2.aisle FROM StorageLocation l2
+                     WHERE l2.type = :type AND l2.status = 'FREE'
+                     GROUP BY l2.aisle
+                     ORDER BY COUNT(l2) DESC, l2.aisle ASC
+                 )
+               ORDER BY l.level ASC, l.slot ASC""",
             com.lvslab.lvs.domain.StorageLocation::class.java
         )
             .setParameter("type", article.storageType)
+            .setMaxResults(1)
             .resultList
+            .firstOrNull() ?: throw com.lvslab.lvs.domain.NoAvailableStorageLocation(article.storageType)
 
-        val targetLocation = slottingStrategy.reserveLocation(allLocations, article.storageType)
+        targetLocation.status = com.lvslab.lvs.domain.LocationStatus.RESERVED
 
         position.receivedQuantity += request.quantity
 

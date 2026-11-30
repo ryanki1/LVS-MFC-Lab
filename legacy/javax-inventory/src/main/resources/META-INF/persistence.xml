@@ -12,6 +12,7 @@
             <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
             <!-- Tabellen automatisch aus Entitäten generieren -->
             <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.session.logs.log_update_slower_than_ms" value=0/>
         </properties>
     </persistence-unit>
 
