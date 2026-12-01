@@ -17,6 +17,7 @@ done
 
 echo "WildFly bereit – konfiguriere Datasource und JMS..."
 /opt/jboss/wildfly/bin/jboss-cli.sh --connect --controller=127.0.0.1:9990 << EOF
+/subsystem=logging/logger=org.hibernate.SQL_SLOW:add(level=WARN)
 /subsystem=datasources/jdbc-driver=postgresql:add(driver-name=postgresql,driver-module-name=org.postgresql,driver-class-name=org.postgresql.Driver)
 /subsystem=datasources/data-source=LvsDS:add(jndi-name=java:jboss/datasources/LvsDS,driver-name=postgresql,connection-url="jdbc:postgresql://${DB_HOST}:${DB_PORT:-5432}/${DB_NAME}",user-name="${DB_USER}",password="${DB_PASSWORD}",enabled=true,jta=true,min-pool-size=5,max-pool-size=50)
 /subsystem=messaging-activemq/server=default/jms-queue=TransportRequests:add(entries=["java:/jms/queue/TransportRequests"])
